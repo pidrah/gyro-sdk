@@ -1,0 +1,40 @@
+{
+  "name": "gyro-sdk",
+  "version": "1.0.0",
+  "description": "JavaScript/TypeScript SDK for GyroBoard — competitive spin game on Celo with USDm",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "celo",
+    "blockchain",
+    "game",
+    "gyroboard",
+    "minipay",
+    "usdm",
+    "defi"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "viem": ">=2.0.0"
+  },
+  "devDependencies": {
+    "viem": "^2.23.5",
+    "typescript": "^5.7.0"
+  }
+}
