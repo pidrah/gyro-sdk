@@ -4,13 +4,14 @@ import {
   type Address,
   type PublicClient,
   type Transport,
+  type Account,
   type Chain,
   maxUint256,
 } from 'viem';
 import { celo } from 'viem/chains';
 import { GYROBOARD_ABI, ERC20_ABI } from './abi.js';
 import { DEFAULT_CONTRACT_ADDRESS, USDM_ADDRESS, CELO_RPC } from './constants.js';
-import type { GyroSDKConfig, Room, Player, RoomWithId } from './types.js';
+import type { GyroSDKConfig, Room, Player, RoomWithId, WalletClient } from './types.js';
 
 function resolveConfig(opts?: GyroSDKConfig) {
   return {
@@ -165,7 +166,7 @@ export async function getUsdmAllowance(owner: Address, opts?: GyroSDKConfig): Pr
 // ---------------------------------------------------------------------------
 
 export async function play(
-  walletClient: any,
+  walletClient: WalletClient<Transport, Chain, Account>,
   roomId: bigint | number,
   spin: number,
   opts?: GyroSDKConfig,
@@ -180,7 +181,7 @@ export async function play(
 }
 
 export async function createRoom(
-  walletClient: any,
+  walletClient: WalletClient<Transport, Chain, Account>,
   roomId: bigint | number,
   entryFee: bigint,
   opts?: GyroSDKConfig,
@@ -195,7 +196,7 @@ export async function createRoom(
 }
 
 export async function approveUsdm(
-  walletClient: any,
+  walletClient: WalletClient<Transport, Chain, Account>,
   amount: bigint = maxUint256,
   opts?: GyroSDKConfig,
 ): Promise<`0x${string}`> {
@@ -209,7 +210,7 @@ export async function approveUsdm(
 }
 
 export async function transferUsdm(
-  walletClient: any,
+  walletClient: WalletClient<Transport, Chain, Account>,
   to: Address,
   amount: bigint,
 ): Promise<`0x${string}`> {
