@@ -28,6 +28,11 @@ function getPublicClient(rpcUrl: string): PublicClient<Transport, Chain> {
 // Read-only: GyroBoard
 // ---------------------------------------------------------------------------
 
+/**
+ * Get all created room IDs on the GyroBoard contract.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns Array of room IDs as bigint.
+ */
 export async function getRoomIds(opts?: GyroSDKConfig): Promise<bigint[]> {
   const { contractAddress, rpcUrl } = resolveConfig(opts);
   const client = getPublicClient(rpcUrl);
@@ -39,6 +44,12 @@ export async function getRoomIds(opts?: GyroSDKConfig): Promise<bigint[]> {
   return [...ids];
 }
 
+/**
+ * Get the full state of a single room.
+ * @param roomId The room ID to query.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns Room object with entryFee, currentRound, playerCount, totalPot, highestSpin, and exists.
+ */
 export async function getRoom(roomId: bigint | number, opts?: GyroSDKConfig): Promise<Room> {
   const { contractAddress, rpcUrl } = resolveConfig(opts);
   const client = getPublicClient(rpcUrl);
@@ -58,6 +69,11 @@ export async function getRoom(roomId: bigint | number, opts?: GyroSDKConfig): Pr
   };
 }
 
+/**
+ * Get all rooms with their IDs in a single call.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns Array of RoomWithId objects.
+ */
 export async function getAllRooms(opts?: GyroSDKConfig): Promise<RoomWithId[]> {
   const ids = await getRoomIds(opts);
   const rooms = await Promise.all(ids.map(async (id) => {
@@ -67,6 +83,13 @@ export async function getAllRooms(opts?: GyroSDKConfig): Promise<RoomWithId[]> {
   return rooms;
 }
 
+/**
+ * Get all players and their spins for a specific room and round.
+ * @param roomId The room ID to query.
+ * @param round The round number to query.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns Array of Player objects with player address and spin value.
+ */
 export async function getRoundPlayers(
   roomId: bigint | number,
   round: bigint | number,
@@ -83,6 +106,14 @@ export async function getRoundPlayers(
   return players.map((p: any) => ({ player: p.player, spin: p.spin }));
 }
 
+/**
+ * Check whether a player has already played in a specific room and round.
+ * @param roomId The room ID to query.
+ * @param round The round number to query.
+ * @param player The player address to check.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns true if the player has already submitted a spin.
+ */
 export async function hasPlayed(
   roomId: bigint | number,
   round: bigint | number,
@@ -99,6 +130,14 @@ export async function hasPlayed(
   });
 }
 
+/**
+ * Get a specific player's spin value for a room and round.
+ * @param roomId The room ID to query.
+ * @param round The round number to query.
+ * @param player The player address.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns The player's spin value as bigint.
+ */
 export async function getPlayerSpin(
   roomId: bigint | number,
   round: bigint | number,
@@ -115,6 +154,11 @@ export async function getPlayerSpin(
   });
 }
 
+/**
+ * Get the contract creator's address.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns The creator's address.
+ */
 export async function getCreator(opts?: GyroSDKConfig): Promise<Address> {
   const { contractAddress, rpcUrl } = resolveConfig(opts);
   const client = getPublicClient(rpcUrl);
@@ -125,6 +169,11 @@ export async function getCreator(opts?: GyroSDKConfig): Promise<Address> {
   });
 }
 
+/**
+ * Get the Mento Dollar (USDm) token address used by the contract.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns The USDm token address.
+ */
 export async function getMentoDollar(opts?: GyroSDKConfig): Promise<Address> {
   const { contractAddress, rpcUrl } = resolveConfig(opts);
   const client = getPublicClient(rpcUrl);
@@ -139,6 +188,12 @@ export async function getMentoDollar(opts?: GyroSDKConfig): Promise<Address> {
 // Read-only: USDm (ERC20)
 // ---------------------------------------------------------------------------
 
+/**
+ * Get the USDm (Mento Dollar) balance of an account.
+ * @param account The address to check.
+ * @param opts Optional config to override the RPC URL.
+ * @returns The USDm balance as bigint (wei).
+ */
 export async function getUsdmBalance(account: Address, opts?: GyroSDKConfig): Promise<bigint> {
   const { rpcUrl } = resolveConfig(opts);
   const client = getPublicClient(rpcUrl);
@@ -150,6 +205,12 @@ export async function getUsdmBalance(account: Address, opts?: GyroSDKConfig): Pr
   });
 }
 
+/**
+ * Get the USDm allowance that an owner has granted to the GyroBoard contract.
+ * @param owner The token owner address.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns The allowance amount as bigint (wei).
+ */
 export async function getUsdmAllowance(owner: Address, opts?: GyroSDKConfig): Promise<bigint> {
   const { contractAddress, rpcUrl } = resolveConfig(opts);
   const client = getPublicClient(rpcUrl);
