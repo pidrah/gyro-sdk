@@ -10,7 +10,7 @@ import {
 } from 'viem';
 import { celo } from 'viem/chains';
 import { GYROBOARD_ABI, ERC20_ABI } from './abi.js';
-import { DEFAULT_CONTRACT_ADDRESS, USDM_ADDRESS, CELO_RPC, MIN_SPIN, MAX_SPIN, MIN_ENTRY_FEE, MAX_ENTRY_FEE } from './constants.js';
+import { DEFAULT_CONTRACT_ADDRESS, USDM_ADDRESS, CELO_RPC, MIN_SPIN, MAX_SPIN, MAX_PLAYERS, MIN_ENTRY_FEE, MAX_ENTRY_FEE } from './constants.js';
 import { formatUsdm } from './utils.js';
 import type { GyroSDKConfig, Room, Player, RoomWithId, WalletClient } from './types.js';
 
@@ -221,6 +221,67 @@ export async function getUsdmAllowance(owner: Address, opts?: GyroSDKConfig): Pr
     functionName: 'allowance',
     args: [owner, contractAddress],
   });
+}
+
+// ---------------------------------------------------------------------------
+// Convenience readers (derived from the primitives above)
+// ---------------------------------------------------------------------------
+
+/**
+ * Get the total number of rooms created on the GyroBoard contract.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns The count of rooms as a number.
+ */
+export async function getRoomCount(opts?: GyroSDKConfig): Promise<number> {
+  const ids = await getRoomIds(opts);
+  return ids.length;
+}
+
+/**
+ * Get all rooms that are still accepting players (playerCount < MAX_PLAYERS).
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns Array of RoomWithId objects for active rooms.
+ */
+export async function getActiveRooms(opts?: GyroSDKConfig): Promise<RoomWithId[]> {
+  const rooms = await getAllRooms(opts);
+  return rooms.filter((r) => r.playerCount < BigInt(MAX_PLAYERS));
+}
+
+/**
+ * Get players in a round sorted by spin value, highest first (the leaderboard).
+ * @param roomId The room ID to query.
+ * @param round The round number to query.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns Array of Player objects sorted by spin descending.
+ */
+export async function getLeaderboard(
+  roomId: bigint | number,
+  round: bigint | number,
+  opts?: GyroSDKConfig,
+): Promise<Player[]> {
+  const players = await getRoundPlayers(roomId, round, opts);
+  return [...players].sort((a, b) => (b.spin > a.spin ? 1 : b.spin < a.spin ? -1 : 0));
+}
+
+/**
+ * Check whether a player can still join a round: the room must exist, the round
+ * must not be full, and the player must not have already played.
+ * @param roomId The room ID to query.
+ * @param round The round number to query.
+ * @param player The player address to check.
+ * @param opts Optional config to override the contract address or RPC URL.
+ * @returns true if the player can still submit a spin.
+ */
+export async function canPlay(
+  roomId: bigint | number,
+  round: bigint | number,
+  player: Address,
+  opts?: GyroSDKConfig,
+): Promise<boolean> {
+  const room = await getRoom(roomId, opts);
+  if (!room.exists) return false;
+  if (room.playerCount >= BigInt(MAX_PLAYERS)) return false;
+  return !(await hasPlayed(roomId, round, player, opts));
 }
 
 // ---------------------------------------------------------------------------
