@@ -18,7 +18,9 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "prepublishOnly": "npm run build"
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run clean && npm run build"
   },
   "keywords": [
     "celo",
@@ -30,6 +32,19 @@
     "defi"
   ],
   "license": "MIT",
+  "author": "GyroBoard",
+  "homepage": "https://github.com/phessophissy/gyro-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phessophissy/gyro-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/phessophissy/gyro-sdk/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
   "peerDependencies": {
     "viem": ">=2.0.0"
   },
