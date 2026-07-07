@@ -10,7 +10,8 @@ import {
 } from 'viem';
 import { celo } from 'viem/chains';
 import { GYROBOARD_ABI, ERC20_ABI } from './abi.js';
-import { DEFAULT_CONTRACT_ADDRESS, USDM_ADDRESS, CELO_RPC } from './constants.js';
+import { DEFAULT_CONTRACT_ADDRESS, USDM_ADDRESS, CELO_RPC, MIN_SPIN, MAX_SPIN, MIN_ENTRY_FEE, MAX_ENTRY_FEE } from './constants.js';
+import { formatUsdm } from './utils.js';
 import type { GyroSDKConfig, Room, Player, RoomWithId, WalletClient } from './types.js';
 
 function resolveConfig(opts?: GyroSDKConfig) {
@@ -241,6 +242,9 @@ export async function play(
   spin: number,
   opts?: GyroSDKConfig,
 ): Promise<`0x${string}`> {
+  if (spin < MIN_SPIN || spin > MAX_SPIN || !Number.isInteger(spin)) {
+    throw new RangeError(`spin must be an integer between ${MIN_SPIN} and ${MAX_SPIN} (inclusive), got ${spin}`);
+  }
   const { contractAddress } = resolveConfig(opts);
   return walletClient.writeContract({
     address: contractAddress,
@@ -264,6 +268,11 @@ export async function createRoom(
   entryFee: bigint,
   opts?: GyroSDKConfig,
 ): Promise<`0x${string}`> {
+  if (entryFee < MIN_ENTRY_FEE || entryFee > MAX_ENTRY_FEE) {
+    throw new RangeError(
+      `entryFee must be between ${formatUsdm(MIN_ENTRY_FEE)} and ${formatUsdm(MAX_ENTRY_FEE)} USDm, got ${formatUsdm(entryFee)}`
+    );
+  }
   const { contractAddress } = resolveConfig(opts);
   return walletClient.writeContract({
     address: contractAddress,
