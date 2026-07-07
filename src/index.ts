@@ -17,7 +17,7 @@ export {
 export { GYROBOARD_ABI, ERC20_ABI } from './abi.js';
 
 // Types
-export type { GyroSDKConfig, Room, Player, RoomWithId, TxResult } from './types.js';
+export type { GyroSDKConfig, Room, Player, RoomWithId, TxResult, WalletClient } from './types.js';
 
 // Read-only
 export {
