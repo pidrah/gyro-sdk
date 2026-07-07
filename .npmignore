@@ -1,0 +1,5 @@
+# Published to npm — keep the package lean.
+# Source maps and declarations are included for a good DX.
+dist/
+README.md
+LICENSE
