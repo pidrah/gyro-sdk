@@ -226,6 +226,15 @@ export async function getUsdmAllowance(owner: Address, opts?: GyroSDKConfig): Pr
 // Write operations (require walletClient)
 // ---------------------------------------------------------------------------
 
+/**
+ * Submit a spin in a room. Requires a funded wallet with sufficient USDm
+ * allowance for the GyroBoard contract.
+ * @param walletClient A viem WalletClient configured for Celo.
+ * @param roomId The room to play in.
+ * @param spin The spin value (must be between MIN_SPIN and MAX_SPIN, inclusive).
+ * @param opts Optional config to override the contract address.
+ * @returns The transaction hash.
+ */
 export async function play(
   walletClient: WalletClient<Transport, Chain, Account>,
   roomId: bigint | number,
@@ -241,6 +250,14 @@ export async function play(
   });
 }
 
+/**
+ * Create a new room with a specified entry fee.
+ * @param walletClient A viem WalletClient configured for Celo.
+ * @param roomId The desired room ID.
+ * @param entryFee The entry fee in wei (use parseUsdm to convert from USDm).
+ * @param opts Optional config to override the contract address.
+ * @returns The transaction hash.
+ */
 export async function createRoom(
   walletClient: WalletClient<Transport, Chain, Account>,
   roomId: bigint | number,
@@ -256,6 +273,13 @@ export async function createRoom(
   });
 }
 
+/**
+ * Approve the GyroBoard contract to spend USDm on behalf of the wallet owner.
+ * @param walletClient A viem WalletClient configured for Celo.
+ * @param amount The amount to approve in wei (defaults to max uint256).
+ * @param opts Optional config to override the contract address.
+ * @returns The transaction hash.
+ */
 export async function approveUsdm(
   walletClient: WalletClient<Transport, Chain, Account>,
   amount: bigint = maxUint256,
@@ -270,6 +294,13 @@ export async function approveUsdm(
   });
 }
 
+/**
+ * Transfer USDm tokens to a recipient address.
+ * @param walletClient A viem WalletClient configured for Celo.
+ * @param to The recipient address.
+ * @param amount The amount to transfer in wei.
+ * @returns The transaction hash.
+ */
 export async function transferUsdm(
   walletClient: WalletClient<Transport, Chain, Account>,
   to: Address,
