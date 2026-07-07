@@ -31,6 +31,10 @@ export {
   getMentoDollar,
   getUsdmBalance,
   getUsdmAllowance,
+  getRoomCount,
+  getActiveRooms,
+  getLeaderboard,
+  canPlay,
 } from './client.js';
 
 // Write operations
@@ -44,8 +48,10 @@ export {
 // Utilities
 export {
   formatUsdm,
+  formatUsdmDisplay,
   parseUsdm,
   formatAddress,
+  isAddress,
   explorerUrl,
   addressExplorerUrl,
 } from './utils.js';
